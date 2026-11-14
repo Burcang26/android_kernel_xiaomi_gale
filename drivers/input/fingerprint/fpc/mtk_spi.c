@@ -514,9 +514,9 @@ static irqreturn_t fpc_irq_handler(int irq, void *handle)
 	}
 	//mutex_unlock(&fpc->lock);
 	sysfs_notify(&fpc->dev->kobj, NULL, dev_attr_irq.attr.name);
-	pr_info("[XMFP] %s zcr fpc->wait_finger_down:%d  fpc->fb_black:%d\n",__func__,fpc->wait_finger_down,fpc->fb_black);
+	dev_dbg(fpc->dev, "[XMFP] %s zcr fpc->wait_finger_down:%d  fpc->fb_black:%d\n",__func__,fpc->wait_finger_down,fpc->fb_black);
 	if (fpc->wait_finger_down && fpc->fb_black) {
-		pr_info("[XMFP]: %s enter fingerdown & fb_black then schedule_work\n", __func__);
+		dev_dbg(fpc->dev, "[XMFP]: %s enter fingerdown & fb_black then schedule_work\n", __func__);
 		fpc->wait_finger_down = false;
 		schedule_work(&fpc->work);
 	}
@@ -850,7 +850,7 @@ static int mtk6765_probe(struct spi_device *spidev)
 
 	fpc->wakeup_enabled = false;
 
-	irqf = IRQF_TRIGGER_HIGH | IRQF_ONESHOT;
+	irqf = IRQF_TRIGGER_RISING | IRQF_ONESHOT;
 	//if (of_property_read_bool(dev->of_node, "fpc,enable-wakeup")) {
 	//	irqf |= IRQF_NO_SUSPEND;
 	//	device_init_wakeup(dev, 1);
