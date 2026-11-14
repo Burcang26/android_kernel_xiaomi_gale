@@ -451,7 +451,18 @@ static int axiDmaSetup(struct platform_device *pdev,
 	if (ret)
 		goto exit;
 	ret = of_reserved_mem_device_init(&pdev->dev);
-	if (ret) {
+	if (ret == -EBUSY) {
+		/* The DT core already assigned this device its reserved
+		 * memory at boot (dev->dma_mem is set), so the second
+		 * assignment here fails with -EBUSY. The pool is already
+		 * there, so this is not a failure: continue probing.
+		 * (CIP137 started propagating this error from
+		 * rmem_dma_device_init, which used to ignore it.)
+		 */
+		DBGLOG(INIT, INFO,
+		       "of_reserved_mem_device_init: reserved memory already assigned, continuing.\n");
+		ret = 0;
+	} else if (ret) {
 		DBGLOG(INIT, ERROR, "of_reserved_mem_device_init failed(%d).\n",
 				ret);
 		goto exit;
