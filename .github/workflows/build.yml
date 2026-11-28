@@ -1,9 +1,10 @@
 # Workflow build #ice bear++ (varian spoof, cabang icebear-spoof).
-# Cara pakai: jalankan dari tab Actions > Run workflow, pilih branch
-# icebear-spoof. Workflow ini build source dari branch tersebut memakai
-# .config yang sudah terbukti (.github/spoof-config.txt), jadi hasilnya
-# sama dengan build yang sudah dites: BakaSU + NoMount v2.2.0, fake uname,
-# CIP137-ST21, nama kernel #ice bear++.
+# Cara pakai: jalankan dari tab Actions > Run workflow, ketik nama kernel,
+# lalu Run. Workflow ini SELALU build source dari branch icebear-spoof
+# (checkout pakai ref: icebear-spoof), jadi branch yang dipilih di
+# "Use workflow from" tidak berpengaruh. Hasilnya sama dengan build yang
+# sudah dites: BakaSU + NoMount v2.2.0, fake uname, CIP137-ST21,
+# nama kernel sesuai isian kernel_name.
 name: "Build #ice bear++"
 
 on:
@@ -23,6 +24,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          ref: icebear-spoof
 
       - name: Install deps
         run: |
