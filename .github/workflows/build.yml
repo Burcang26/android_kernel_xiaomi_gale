@@ -4,7 +4,7 @@
 # .config yang sudah terbukti (.github/spoof-config.txt), jadi hasilnya
 # sama dengan build yang sudah dites: BakaSU + NoMount v2.2.0, fake uname,
 # CIP137-ST21, nama kernel #ice bear++.
-name: Build #ice bear++
+name: "Build #ice bear++"
 
 on:
   workflow_dispatch:
