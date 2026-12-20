@@ -41,21 +41,37 @@ jobs:
           git -C KernelSU log -1 --oneline
 
           test -d KernelSU/.git
-
+      
       - name: Setup NoMount v2.4.0
         run: |
-         set -e
+          set -e
 
-         git clone https://github.com/maxsteeel/nomount.git NoMount
-         cd NoMount
-         git checkout v2.4.0
-         cd ..
-       
-         mkdir -p fs
-         ln -s ../NoMount/kernel/src fs/nomount
-       
-         echo "NoMount v2.4.0 installed"
-         ls -la fs/nomount
+          echo "[+] Clone NoMount v2.4.0"
+          rm -rf NoMount
+
+          git clone --depth=1 --branch v2.4.0 \
+            https://github.com/maxsteeel/nomount.git NoMount
+
+          echo "[+] Verify release"
+          git -C NoMount describe --tags --exact-match
+
+          echo "[+] Check source"
+          ls -la NoMount/kernel/src
+
+          echo "[+] Update kernel driver sources"
+          mkdir -p fs/nomount
+          rm -f fs/nomount/src
+
+          cp -af NoMount/kernel/src/. fs/nomount/
+
+          echo "[+] Verify driver"
+          test -f fs/nomount/nomount.c
+          test -f fs/nomount/nomount.h
+          test -f fs/nomount/Kconfig
+          test -f fs/nomount/Makefile
+
+          echo "[+] NoMount v2.4.0 source copied"
+
 
          
       - name: Verify NoMount integration
