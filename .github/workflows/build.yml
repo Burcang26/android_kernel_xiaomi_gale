@@ -71,29 +71,26 @@ jobs:
           test -f fs/nomount/Makefile
 
           echo "[+] NoMount v2.4.0 source copied"
-
-
-         
-      - name: Verify NoMount integration
+      
+      - name: Check NoMount kernel integration
         run: |
           set -e
 
-          echo "=== NoMount version ==="
-          git -C NoMount describe --tags
+          echo "=== NoMount Kconfig ==="
+          cat fs/nomount/Kconfig
 
-          echo "=== NoMount source ==="
-          ls -la fs/nomount
+          echo "=== NoMount Makefile ==="
+          cat fs/nomount/Makefile
 
-          echo "=== Kconfig references ==="
-          grep -Rni NOMOUNT Kconfig fs/nomount || true
+          echo "=== fs/Kconfig reference ==="
+          grep -n nomount fs/Kconfig || true
 
-          echo "=== Makefile references ==="
-          grep -Rni nomount fs/Makefile fs/nomount || true
+          echo "=== fs/Makefile reference ==="
+          grep -n nomount fs/Makefile || true
 
-          echo "=== Kernel config ==="
-          grep CONFIG_NOMOUNT out/.config || true
+          echo "=== VFS integration check ==="
+          grep -Rni "nomount" fs/namei.c fs/open.c fs/stat.c include/linux/fs.h || true
 
-          
       - name: Install deps
         run: |
           sudo apt-get update
