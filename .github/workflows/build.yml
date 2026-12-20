@@ -56,6 +56,27 @@ jobs:
        
          echo "NoMount v2.4.0 installed"
          ls -la fs/nomount
+
+         
+      - name: Verify NoMount integration
+        run: |
+          set -e
+
+          echo "=== NoMount version ==="
+          git -C NoMount describe --tags
+
+          echo "=== NoMount source ==="
+          ls -la fs/nomount
+
+          echo "=== Kconfig references ==="
+          grep -Rni NOMOUNT Kconfig fs/nomount || true
+
+          echo "=== Makefile references ==="
+          grep -Rni nomount fs/Makefile fs/nomount || true
+
+          echo "=== Kernel config ==="
+          grep CONFIG_NOMOUNT out/.config || true
+
           
       - name: Install deps
         run: |
