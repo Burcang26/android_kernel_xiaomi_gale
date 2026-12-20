@@ -42,6 +42,21 @@ jobs:
 
           test -d KernelSU/.git
 
+      - name: Setup NoMount v2.4.0
+        run: |
+         set -e
+
+         git clone https://github.com/maxsteeel/nomount.git NoMount
+         cd NoMount
+         git checkout v2.4.0
+         cd ..
+       
+         mkdir -p fs
+         ln -s ../NoMount/kernel/src fs/nomount
+       
+         echo "NoMount v2.4.0 installed"
+         ls -la fs/nomount
+          
       - name: Install deps
         run: |
           sudo apt-get update
@@ -76,8 +91,12 @@ jobs:
           export CROSS_COMPILE=aarch64-linux-gnu-
           export CROSS_COMPILE_COMPAT=arm-linux-gnueabi-
           mkdir -p out
+          
           cp .github/spoof-config.txt out/.config
           ./scripts/config --file out/.config --set-str LOCALVERSION "-$KERNEL_NAME"
+
+          ./scripts/config --file out/.config --enable NOMOUNT
+
           make O=out ARCH=arm64 olddefconfig
           grep '^CONFIG_LOCALVERSION=' out/.config
           grep '^CONFIG_KSU=' out/.config
