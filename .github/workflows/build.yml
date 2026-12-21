@@ -89,7 +89,19 @@ jobs:
           grep -n nomount fs/Makefile || true
 
           echo "=== VFS integration check ==="
-          grep -Rni "nomount" fs/namei.c fs/open.c fs/stat.c include/linux/fs.h || true
+
+          set +e
+
+          grep -nE 'vfs_|path_lookup|namei|struct path' \
+          fs/nomount/nomount.c \
+          fs/nomount/nomount.h
+
+          VFS_STATUS=$?
+
+          set -e
+        
+          echo "VFS check exit code: $VFS_STATUS"
+       echo "[+] VFS diagnostic completed"
 
       - name: Install deps
         run: |
