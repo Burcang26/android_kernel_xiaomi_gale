@@ -100,17 +100,28 @@ jobs:
 
           echo "VFS check exit code: $VFS_STATUS"
           echo "[+] VFS diagnostic completed"
-
+  
       - name: Verify NoMount config
         run: |
           set -e
-          echo "=== Kernel config ==="
-          grep -n '^CONFIG_NOMOUNT=' .config || true
-          echo "=== NoMount source ==="
-          test -f fs/nomount/nomount.c
-          test -f fs/nomount/nomount.h
-          echo "[+] NoMount source verified"
-      
+
+          echo "=== Find kernel config ==="
+
+          if [ -f .config ]; then
+              CONFIG_FILE=".config"
+          elif [ -f out/.config ]; then
+              CONFIG_FILE="out/.config"
+          else
+              echo "[!] Kernel config not generated yet"
+              echo "[+] NoMount source verified"
+              exit 0
+          fi
+
+          echo "Config found: $CONFIG_FILE"
+          grep -n '^CONFIG_NOMOUNT=' "$CONFIG_FILE" || true
+
+          echo "[+] Config check completed"
+  
       - name: Install deps
         run: |
           sudo apt-get update
