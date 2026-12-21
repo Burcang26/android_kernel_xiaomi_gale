@@ -101,7 +101,16 @@ jobs:
           echo "VFS check exit code: $VFS_STATUS"
           echo "[+] VFS diagnostic completed"
 
-
+      - name: Verify NoMount config
+        run: |
+          set -e
+          echo "=== Kernel config ==="
+          grep -n '^CONFIG_NOMOUNT=' .config || true
+          echo "=== NoMount source ==="
+          test -f fs/nomount/nomount.c
+          test -f fs/nomount/nomount.h
+          echo "[+] NoMount source verified"
+      
       - name: Install deps
         run: |
           sudo apt-get update
