@@ -91,17 +91,16 @@ jobs:
           echo "=== VFS integration check ==="
 
           set +e
-
           grep -nE 'vfs_|path_lookup|namei|struct path' \
-          fs/nomount/nomount.c \
-          fs/nomount/nomount.h
+            fs/nomount/nomount.c \
+            fs/nomount/nomount.h
 
           VFS_STATUS=$?
-
           set -e
-        
+
           echo "VFS check exit code: $VFS_STATUS"
-       echo "[+] VFS diagnostic completed"
+          echo "[+] VFS diagnostic completed"
+
 
       - name: Install deps
         run: |
